@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book the Booth — NVISION</title>
+  <meta name="description" content="Book the NVISION photo booth for your wedding, birthday or corporate event. Personal bookings and corporate quotes, both in about three minutes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0e'/%3E%3Cpath d='M20 45 V19 L44 45 V19' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="NVISION — home"><img src="assets/logo-ink.png" alt="NVISION"></a>
+      <div style="display:flex;align-items:center;gap:16px">
+        <a href="index.html" class="nav-back" style="font-size:0.76rem;font-weight:550;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2)">← Back to site</a>
+        <button class="mybookings-pill" id="myBookingsBtn">My bookings <b id="mbCount">0</b></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ============ FORM VIEW ============ -->
+    <div id="formView">
+
+      <div class="portal-top">
+        <p class="kicker">Booking portal</p>
+        <h1>Book the booth.</h1>
+        <p class="lede">About three minutes. No payment now — we confirm availability the same day.</p>
+      </div>
+
+      <!-- type choice -->
+      <div class="type-choice">
+        <button class="type-card active" id="typePersonal">
+          <span class="bc-label">Personal</span>
+          <h3>A celebration</h3>
+          <p>Weddings, birthdays, anniversaries, family nights. Fixed packages, instant reference number.</p>
+        </button>
+        <button class="type-card corp" id="typeCorporate">
+          <span class="bc-label">Corporate</span>
+          <h3>A company event</h3>
+          <p>Brand activations, galas, staff nights. Branded prints, multi-day rates — quoted within one working day.</p>
+        </button>
+      </div>
+
+      <div class="booking-layout">
+        <div>
+          <div class="steps-bar" id="stepsBar">
+            <div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+          </div>
+          <div class="step-meta">
+            <h2 id="stepTitle">Event details</h2>
+            <span id="stepCount">Step 1 of 4</span>
+          </div>
+
+          <!-- ============ PERSONAL FLOW ============ -->
+          <div id="flow-personal">
+
+            <div class="form-card" data-step="1">
+              <div class="fgrid">
+                <div class="field full">
+                  <label>What are we celebrating?</label>
+                  <div class="opt-row" id="p-occasion">
+                    <button type="button" class="opt active">Wedding</button>
+                    <button type="button" class="opt">Birthday</button>
+                    <button type="button" class="opt">Anniversary</button>
+                    <button type="button" class="opt">Private party</button>
+                    <button type="button" class="opt">Something else</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-date">Event date *</label>
+                  <input type="date" id="p-date" required>
+                </div>
+                <div class="field">
+                  <label for="p-slot">Booth hours</label>
+                  <select id="p-slot">
+                    <option>Evening · 4–8 pm</option>
+                    <option selected>Night · 8 pm–12 am</option>
+                    <option>Afternoon · 12–4 pm</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="p-venue">Venue *</label>
+                  <input type="text" id="p-venue" placeholder="e.g. Ghiyasuddin Hall">
+                </div>
+                <div class="field">
+                  <label for="p-location">Location</label>
+                  <select id="p-location">
+                    <option selected>Malé</option>
+                    <option>Hulhumalé</option>
+                    <option>Villimalé</option>
+                    <option>Resort / island — on request</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="p-guests">Rough guest count</label>
+                  <select id="p-guests">
+                    <option>Under 50</option>
+                    <option selected>50 – 150</option>
+                    <option>150 – 300</option>
+                    <option>300 +</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="2" hidden>
+              <div class="field full" style="margin-bottom:22px">
+                <label style="margin-bottom:14px">Package *</label>
+                <div class="pkg-row" id="p-package">
+                  <button type="button" class="pkg" data-name="Essential" data-price="2900">
+                    <span class="pk-name">Essential</span>
+                    <div class="pk-price">MVR 2,900 <small>· 2 hrs</small></div>
+                    <p class="pk-desc">Booth, host, one backdrop, unlimited shots, one print per group.</p>
+                  </button>
+                  <button type="button" class="pkg" data-name="Signature" data-price="4400">
+                    <span class="pk-badge">Most booked</span>
+                    <span class="pk-name">Signature</span>
+                    <div class="pk-price">MVR 4,400 <small>· 4 hrs</small></div>
+                    <p class="pk-desc">Everything in Essential, plus duplicate prints and a full digital gallery.</p>
+                  </button>
+                  <button type="button" class="pkg" data-name="All-Night" data-price="5900">
+                    <span class="pk-name">All-Night</span>
+                    <div class="pk-price">MVR 5,900 <small>· 6 hrs</small></div>
+                    <p class="pk-desc">The long haul — idle hours included, gallery, and a USB of every frame.</p>
+                  </button>
+                </div>
+              </div>
+              <div class="field full">
+                <label style="margin-bottom:12px">Add-ons</label>
+                <div class="addon-list" id="p-addons">
+                  <button type="button" class="addon" data-name="Guest book album" data-price="450">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Guest book album</span><br><span class="ad-sub">A copy of every print, glued &amp; signed on the night</span></span>
+                    <span class="ad-price">+ MVR 450</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Extra print set" data-price="350">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Extra print set</span><br><span class="ad-sub">Second copy of every shot, boxed for the hosts</span></span>
+                    <span class="ad-price">+ MVR 350</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Custom frame design" data-price="500">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Custom frame design</span><br><span class="ad-sub">Drawn from scratch to match your card or invite</span></span>
+                    <span class="ad-price">+ MVR 500</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Fairy-light canopy" data-price="600">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Fairy-light canopy</span><br><span class="ad-sub">The string canopy from the setup preview</span></span>
+                    <span class="ad-price">+ MVR 600</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="3" hidden>
+              <div class="fgrid">
+                <div class="field full">
+                  <label>Theme</label>
+                  <div class="opt-row" id="p-theme">
+                    <button type="button" class="opt active" data-theme="weddings">Weddings</button>
+                    <button type="button" class="opt" data-theme="birthdays">Birthdays</button>
+                    <button type="button" class="opt" data-theme="gatherings">Gatherings</button>
+                    <button type="button" class="opt" data-theme="custom">Custom</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label style="margin-bottom:12px">Print frame</label>
+                  <div class="bk-frames" id="p-frames"></div>
+                  <p class="hint">Not sure? <a href="tryon.html" id="tryonLink" style="text-decoration:underline">Try them on your camera</a> — your pick carries back here.</p>
+                </div>
+                <div class="field full">
+                  <label>Backdrop</label>
+                  <div class="opt-row" id="p-backdrop">
+                    <button type="button" class="opt active">Blossom wall</button>
+                    <button type="button" class="opt">Silver sequin</button>
+                    <button type="button" class="opt">Linen</button>
+                    <button type="button" class="opt">Greenery</button>
+                    <button type="button" class="opt">Custom build</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="p-notes">Anything we should know?</label>
+                  <textarea id="p-notes" placeholder="Colours, names and date for the frame, awkward stairs at the venue…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="4" hidden>
+              <div class="fgrid">
+                <div class="field">
+                  <label for="p-name">Your name *</label>
+                  <input type="text" id="p-name" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="p-phone">Phone (WhatsApp) *</label>
+                  <input type="tel" id="p-phone" placeholder="+960" autocomplete="tel">
+                </div>
+                <div class="field full">
+                  <label for="p-email">Email <span style="text-transform:none;letter-spacing:0;color:var(--ink-3)">— optional</span></label>
+                  <input type="email" id="p-email" autocomplete="email">
+                </div>
+                <div class="field full">
+                  <p class="hint" style="font-size:0.85rem">No payment now. We check the date and confirm on WhatsApp — a 50% deposit locks it in.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ============ CORPORATE FLOW ============ -->
+          <div id="flow-corporate" hidden>
+
+            <div class="form-card" data-step="1" hidden>
+              <div class="fgrid">
+                <div class="field">
+                  <label for="c-company">Company *</label>
+                  <input type="text" id="c-company" placeholder="e.g. Ocean Plaza Pvt Ltd">
+                </div>
+                <div class="field">
+                  <label for="c-person">Contact person *</label>
+                  <input type="text" id="c-person">
+                </div>
+                <div class="field">
+                  <label for="c-email">Work email *</label>
+                  <input type="email" id="c-email">
+                </div>
+                <div class="field">
+                  <label for="c-phone">Phone</label>
+                  <input type="tel" id="c-phone" placeholder="+960">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="2" hidden>
+              <div class="fgrid">
+                <div class="field full">
+                  <label>Type of event</label>
+                  <div class="opt-row" id="c-type">
+                    <button type="button" class="opt active">Brand activation</button>
+                    <button type="button" class="opt">Staff night</button>
+                    <button type="button" class="opt">Conference</button>
+                    <button type="button" class="opt">Product launch</button>
+                    <button type="button" class="opt">Other</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="c-date">First event day *</label>
+                  <input type="date" id="c-date">
+                </div>
+                <div class="field">
+                  <label for="c-days">Duration</label>
+                  <select id="c-days">
+                    <option selected>1 day</option>
+                    <option>2 days</option>
+                    <option>3 days</option>
+                    <option>4–5 days</option>
+                    <option>Ongoing campaign</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-venue">Venue</label>
+                  <input type="text" id="c-venue" placeholder="e.g. CROSSROADS, Hulhumalé Central Park">
+                </div>
+                <div class="field">
+                  <label for="c-guests">Expected guests / day</label>
+                  <select id="c-guests">
+                    <option>Under 100</option>
+                    <option selected>100 – 300</option>
+                    <option>300 – 800</option>
+                    <option>800 +</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="3" hidden>
+              <div class="field full" style="margin-bottom:18px">
+                <label style="margin-bottom:12px">Branding &amp; extras</label>
+                <div class="addon-list" id="c-addons">
+                  <button type="button" class="addon active" data-name="Logo on every print" data-price="0">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Logo on every print</span><br><span class="ad-sub">Your mark on the frame, sized properly</span></span>
+                    <span class="ad-price">Included</span>
+                  </button>
+                  <button type="button" class="addon active" data-name="Branded start screen" data-price="0">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Branded start screen</span><br><span class="ad-sub">The mirror idles on your campaign artwork</span></span>
+                    <span class="ad-price">Included</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Custom backdrop build" data-price="-1">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Custom backdrop build</span><br><span class="ad-sub">Step-and-repeat or a set piece, built to brief</span></span>
+                    <span class="ad-price">Quoted</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Guest data capture" data-price="-1">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Guest data capture</span><br><span class="ad-sub">Opt-in email collection before each print</span></span>
+                    <span class="ad-price">Quoted</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Live online gallery" data-price="900">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Live online gallery</span><br><span class="ad-sub">Shareable link, updates through the night</span></span>
+                    <span class="ad-price">+ MVR 900</span>
+                  </button>
+                  <button type="button" class="addon" data-name="Second booth" data-price="-1">
+                    <span class="box">✓</span>
+                    <span><span class="ad-name">Second booth</span><br><span class="ad-sub">For big floors — halve the queue</span></span>
+                    <span class="ad-price">Quoted</span>
+                  </button>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="c-notes">The brief</label>
+                <textarea id="c-notes" placeholder="Campaign, colours, what success looks like…"></textarea>
+              </div>
+            </div>
+
+            <div class="form-card" data-step="4" hidden>
+              <div class="fgrid">
+                <div class="field full">
+                  <label>How soon do you need the quote?</label>
+                  <div class="opt-row" id="c-urgency">
+                    <button type="button" class="opt">Urgent · 48 h</button>
+                    <button type="button" class="opt active">This week</button>
+                    <button type="button" class="opt">Just exploring</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="c-po">PO / internal reference <span style="text-transform:none;letter-spacing:0;color:var(--ink-3)">— optional</span></label>
+                  <input type="text" id="c-po">
+                </div>
+                <div class="field full">
+                  <p class="hint" style="font-size:0.85rem">Check the summary, then send. A written quote lands in your inbox within one working day.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="step-nav">
+            <button class="btn ghost" id="backBtn" style="visibility:hidden">← Back</button>
+            <button class="btn" id="nextBtn">Continue <span class="arr">→</span></button>
+          </div>
+        </div>
+
+        <!-- summary -->
+        <aside class="summary" id="summary">
+          <h4 id="sumTitle">Your booking so far</h4>
+          <div class="sum-rows" id="sumRows"></div>
+          <div class="sum-total"><span class="k" id="sumTotalK">Estimate</span><span class="v" id="sumTotalV">—</span></div>
+          <p class="sum-note" id="sumNote">Estimate only — we confirm on WhatsApp. A 50% deposit reserves the date.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ CONFIRMATION VIEW ============ -->
+    <div class="confirm-wrap" id="confirmView" hidden>
+      <div class="confirm-flash">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      </div>
+      <p class="kicker" id="confKicker">Request received</p>
+      <h2 id="confTitle">Hold that date.</h2>
+      <p class="lede" id="confLede" style="margin:0 auto">We've got your request and we'll confirm on WhatsApp within the day.</p>
+      <div class="confirm-ref" id="confRef">NVS-P-000</div>
+      <div class="confirm-sum sum-rows" id="confRows"></div>
+      <div class="confirm-actions">
+        <a class="btn" id="confWhatsApp" target="_blank" rel="noopener">Nudge us on WhatsApp</a>
+        <a class="btn ghost" href="index.html">Back to the site</a>
+        <button class="btn ghost" id="confAgain">Book another</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- my bookings modal -->
+  <div class="modal-veil" id="mbVeil">
+    <div class="modal">
+      <h3>My bookings</h3>
+      <p class="muted">Saved on this device — this is a mockup, so nothing is sent to a server.</p>
+      <div id="mbList"></div>
+      <button class="btn modal-close" id="mbClose">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/frames.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

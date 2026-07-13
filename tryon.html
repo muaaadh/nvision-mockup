@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try a Frame — NVISION</title>
+  <meta name="description" content="Open your camera and try NVISION's print frames and filters live, right in the browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0e'/%3E%3Cpath d='M20 45 V19 L44 45 V19' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="tryon-page">
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="NVISION — home"><img src="assets/logo-white.png" alt="NVISION"></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-back">← Back to site</a>
+        <a href="index.html#themes">Themes</a>
+        <a href="booking.html" class="btn on-dark nav-cta">Book<span class="arr">→</span></a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" style="display:none"></button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="tryon-layout">
+
+      <!-- stage -->
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <video id="cam" autoplay playsinline muted class="mirror"></video>
+          <img class="demo-img" id="demoImg" src="assets/p1.jpg" alt="" hidden>
+          <img class="stage-frame" id="stageFrame" alt="">
+          <div class="stage-idle" id="stageIdle">
+            <div class="cam-ico">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#efe8da" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <p>Point your camera at yourself and see your frame before the event exists. Works best on a phone.</p>
+            <button class="btn on-dark" id="startCam">Open my camera</button>
+            <button class="btn ghost-dark" id="startDemo">Use a demo photo instead</button>
+          </div>
+          <div class="stage-flash" id="stageFlash"></div>
+        </div>
+
+        <div class="stage-bar">
+          <span class="bar-hint" id="barHintL">Frame</span>
+          <button class="shutter-btn" id="shutter" aria-label="Take the photo" disabled></button>
+          <span class="bar-hint" id="barHintR">Filter</span>
+        </div>
+      </div>
+
+      <!-- controls -->
+      <aside class="try-panel">
+        <div>
+          <p class="kicker" style="margin-bottom:10px">Try a frame</p>
+          <h1 style="font-size:clamp(1.7rem,3vw,2.4rem);color:var(--white);text-wrap:balance">Your face.<br>Our frames.<br>No&nbsp;booth&nbsp;required&nbsp;— yet.</h1>
+        </div>
+
+        <div class="panel-block">
+          <span class="panel-label">Frame</span>
+          <div class="tp-chips" id="frameChips"></div>
+        </div>
+
+        <div class="panel-block">
+          <span class="panel-label">Filter</span>
+          <div class="tp-chips" id="filterChips"></div>
+        </div>
+
+        <div class="privacy-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Everything happens in your browser. No photo is uploaded, stored, or seen by us — download it or lose it forever, just like a real print.</span>
+        </div>
+
+        <a href="booking.html" class="btn on-dark" style="justify-content:center">Like it? Book the booth <span class="arr">→</span></a>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- result -->
+  <div class="result-veil" id="resultVeil">
+    <div class="result-print">
+      <img id="resultImg" alt="Your framed photo">
+      <div class="result-actions">
+        <a class="btn on-dark" id="downloadBtn" download="nvision-print.png">Download print</a>
+        <button class="btn ghost-dark" id="retakeBtn">Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/frames.js"></script>
+  <script src="js/tryon.js"></script>
+</body>
+</html>
